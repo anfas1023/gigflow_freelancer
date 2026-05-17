@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Job - gigflow</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+    body { background: #f4f7fa; color: #333; min-height: 100vh; }
+
+    /* Navbar */
+    .navbar {
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      border-bottom: 1px solid #e5e5e5;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .navbar .logo {
+      font-weight: 600;
+      font-size: 22px;
+      color: #2563eb;
+    }
+
+    .navbar .nav-icons span, .navbar .nav-icons img {
+      margin-left: 15px;
+      cursor: pointer;
+    }
+
+    .navbar .nav-icons img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 2.5fr 1fr;
+      gap: 25px;
+      padding: 30px;
+    }
+
+    /* Form Container */
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .form-container h2 {
+      margin-bottom: 25px;
+      color: #2563eb;
+      font-weight: 600;
+      font-size: 24px;
+      border-bottom: 2px solid #e5e5e5;
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover { background: #1e40af; }
+
+    /* Sidebar */
+    .sidebar {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      height: fit-content;
+    }
+
+    .sidebar h4 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #e5e5e5;
+      padding-bottom: 8px;
+      color: #2563eb;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .sidebar ul li {
+      padding: 10px 0;
+      font-size: 15px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar ul li:hover {
+      color: #2563eb;
+      font-weight: 500;
+    }
+
+    /* Responsive */
+    @media(max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { margin-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">gigflow</div>
+    <div class="nav-icons">
+      <span><i class="fas fa-bell"></i></span>
+      <span><i class="fas fa-cog"></i></span>
+      <img src="https://via.placeholder.com/36" alt="Profile">
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="layout">
+    <!-- Post Job Form -->
+    <div class="form-container">
+      <h2>Post a Job</h2>
+      <form method="POST" action="{% url 'postJob_action' %}">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label for="title">Job Title</label>
+          <input type="text" id="title" name="title" placeholder="e.g. React Developer for Dashboard" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Job Description</label>
+          <textarea id="description" name="description" placeholder="Describe the work to be done..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="">-- Select Category --</option>
+            {% for category in categories %}
+              <option value="{{ category.id }}">{{ category.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="skills">Skills Required</label>
+          <input type="text" id="skills" name="skills" placeholder="e.g. React, Node.js, Figma">
+        </div>
+
+        <div class="form-group">
+          <label for="budget">Budget ($)</label>
+          <input type="number" id="budget" name="budget" placeholder="Enter your budget">
+        </div>
+
+        <div class="form-group">
+          <label for="duration">Estimated Duration</label>
+          <select id="duration" name="duration">
+            <option value="">-- Select Duration --</option>
+            <option>Less than 1 month</option>
+            <option>1 to 3 months</option>
+            <option>3 to 6 months</option>
+            <option>More than 6 months</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="experience">Experience Level</label>
+          <select id="experience" name="experience">
+            <option value="">-- Select Level --</option>
+            <option>Entry</option>
+            <option>Intermediate</option>
+            <option>Expert</option>
+          </select>
+        </div>
+
+        <button type="submit">Post Job</button>
+      </form>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h4>Categories</h4>
+      <ul>
+        {% for category in categories %}
+          <li>{{ category.name }}</li>
+        {% empty %}
+          <li>No categories added yet.</li>
+        {% endfor %}
+      </ul>
+
+      <h4>Tips for Posting a Job</h4>
+      <ul>
+        <li>Be clear and descriptive about the work.</li>
+        <li>Set a realistic budget and timeline.</li>
+        <li>Mention required skills for better matches.</li>
+        <li>Include project scope to attract the right freelancers.</li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

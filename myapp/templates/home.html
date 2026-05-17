@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GigFlow - Freelancer Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: #f3f4f6; color: #333; line-height: 1.6; scroll-behavior: smooth; }
+    a { text-decoration: none; }
+
+    /* Header */
+    header {
+      background: rgba(37, 99, 235, 0.95);
+      color: #fff;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: background 0.3s;
+    }
+    header:hover { background: #2563eb; }
+    .logo { font-size: 26px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+    nav a { color: #fff; margin-left: 25px; font-weight: 500; transition: 0.3s; }
+    nav a:hover { color: #d1e8ff; }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+    .hero-content { position: relative; z-index: 2; animation: fadeInUp 1s ease-in-out; }
+    .hero h1 { font-size: 52px; margin-bottom: 20px; font-weight: 700; }
+    .hero p { font-size: 18px; max-width: 650px; margin-bottom: 30px; }
+    .hero button {
+      padding: 16px 40px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .hero button:hover {
+      transform: translateY(-3px) scale(1.05);
+      background: linear-gradient(135deg, #3acfd5, #3a4ed5);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating circles */
+    .floating-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      animation: float 8s ease-in-out infinite;
+    }
+    .floating-circle:nth-child(1) { width: 150px; height: 150px; top: 10%; left: 20%; animation-delay: 0s; }
+    .floating-circle:nth-child(2) { width: 200px; height: 200px; top: 50%; left: 70%; animation-delay: 2s; }
+    .floating-circle:nth-child(3) { width: 100px; height: 100px; top: 70%; left: 40%; animation-delay: 4s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-30px) scale(1.2); opacity: 0.1; }
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 80px 50px;
+      background: #fff;
+    }
+    .feature-card {
+      background: linear-gradient(145deg, #f5f7ff, #ffffff);
+      padding: 30px 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card i { font-size: 36px; margin-bottom: 15px; color: #2563eb; transition: transform 0.3s; }
+    .feature-card:hover i { transform: rotate(15deg) scale(1.2); }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 14px 35px rgba(0,0,0,0.1); }
+    .feature-card h3 { font-size: 20px; margin-bottom: 12px; font-weight: 600; }
+    .feature-card p { font-size: 14px; color: #555; }
+
+    /* Projects */
+    .projects { padding: 80px 50px; background: #f3f4f6; }
+    .projects h2 { text-align: center; font-size: 36px; margin-bottom: 50px; font-weight: 700; }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
+    .project-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .project-card img { width: 100%; height: 180px; object-fit: cover; transition: transform 0.3s; }
+    .project-card:hover img { transform: scale(1.05); }
+    .project-card-content { padding: 20px; }
+    .project-card-content h4 { font-size: 18px; margin-bottom: 10px; font-weight: 600; }
+    .project-card-content p { font-size: 14px; color: #555; margin-bottom: 12px; }
+    .project-card-content span { font-size: 12px; color: #999; }
+
+    /* Footer */
+    footer { background: #2563eb; color: #fff; text-align: center; padding: 30px 20px; }
+    footer a { color: #fff; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    @media(max-width:768px){
+      .hero h1 { font-size: 36px; }
+      .hero p { font-size: 16px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">GigFlow</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#projects">Projects</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="{% url 'login' %}">Login</a>
+      <a href="{% url 'chooseoption' %}">Sign Up</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="floating-circle"></div>
+    <div class="floating-circle"></div>
+    <div class="floating-circle"></div>
+
+    <div class="hero-content">
+      <h1>Connect with Freelancers Worldwide</h1>
+      <p>Hire top talent, showcase your projects, and manage work seamlessly on one platform.</p>
+      <button onclick="window.location.href='{% url 'register' %}'">Get Started</button>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="feature-card">
+      <i class="fas fa-briefcase"></i>
+      <h3>Post Projects</h3>
+      <p>Easily post your project requirements and get proposals from talented freelancers.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-user-check"></i>
+      <h3>Hire Freelancers</h3>
+      <p>Browse freelancer profiles, check reviews, and hire the best fit for your project.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-lock"></i>
+      <h3>Secure Payments</h3>
+      <p>Manage payments securely with milestone tracking and automatic invoicing.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-comments"></i>
+      <h3>Collaborate & Track</h3>
+      <p>Chat, share files, and track project progress in real-time with your team.</p>
+    </div>
+  </section>
+
+  <!-- Popular Projects -->
+  <section class="projects" id="projects">
+    <h2>Popular Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1470&q=80
+" alt="E-commerce">
+        <div class="project-card-content">
+          <h4>E-commerce Website Development</h4>
+          <p>Build a responsive e-commerce platform with payment integration.</p>
+          <span>Budget: $500 - $1000</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=600&q=80" alt="Mobile App">
+        <div class="project-card-content">
+          <h4>Mobile App Design</h4>
+          <p>Design UI/UX for a mobile app that enhances user experience.</p>
+          <span>Budget: $300 - $700</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1542744095-291d1f67b221?auto=format&fit=crop&w=600&q=80" alt="Logo Design">
+        <div class="project-card-content">
+          <h4>Logo & Branding</h4>
+          <p>Create a unique logo and branding kit for a startup company.</p>
+          <span>Budget: $100 - $300</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1470&q=80" alt="Freelancer Working">
+
+        <div class="project-card-content">
+          <h4>SEO & Marketing</h4>
+          <p>Improve search ranking and manage social media marketing campaigns.</p>
+          <span>Budget: $200 - $600</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 GigFlow. All rights reserved. | <a href="/">Home</a> | <a href="about.html">About Us</a> | <a href="contact.html">Contact</a></p>
+  </footer>
+
+</body>
+</html>

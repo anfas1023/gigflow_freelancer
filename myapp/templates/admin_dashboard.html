@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<style>
+  /* Dashboard Cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+  }
+
+  .card {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.3);
+  }
+
+  .card h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #e0e7ff;
+  }
+
+  .card p {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* Section Heading */
+  h3.section-title {
+    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  /* Recent Projects Table */
+  .recent-projects {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  }
+
+  .recent-projects table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .recent-projects th, 
+  .recent-projects td {
+    padding: 15px 20px;
+    text-align: left;
+  }
+
+  .recent-projects th {
+    background: #2563eb;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .recent-projects tr:nth-child(even) {
+    background: #f9fafb;
+  }
+
+  .recent-projects tr:hover {
+    background: #e5edff;
+  }
+
+  .status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .status.in-progress { background: #fef3c7; color: #92400e; }
+  .status.completed { background: #dcfce7; color: #166534; }
+  .status.pending { background: #e0f2fe; color: #075985; }
+</style>
+
+<!-- Dashboard Cards -->
+<div class="cards">
+  <div class="card">
+    <h3>Total Users</h3>
+    <p>1,250</p>
+  </div>
+  <div class="card">
+    <h3>Active Projects</h3>
+    <p>320</p>
+  </div>
+  <div class="card">
+    <h3>Pending Requests</h3>
+    <p>45</p>
+  </div>
+  <div class="card">
+    <h3>Total Revenue</h3>
+    <p>₹12,450</p>
+  </div>
+</div>
+
+<!-- Recent Projects -->
+<h3 class="section-title">Recent Projects</h3>
+<div class="recent-projects">
+  <table>
+    <thead>
+      <tr>
+        <th>Project Name</th>
+        <th>Client</th>
+        <th>Status</th>
+        <th>Budget</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>E-commerce Website</td>
+        <td>John Doe</td>
+        <td><span class="status in-progress">In Progress</span></td>
+        <td>₹800</td>
+      </tr>
+      <tr>
+        <td>Mobile App Design</td>
+        <td>Jane Smith</td>
+        <td><span class="status completed">Completed</span></td>
+        <td>₹600</td>
+      </tr>
+      <tr>
+        <td>Logo & Branding</td>
+        <td>Startup Co.</td>
+        <td><span class="status pending">Pending</span></td>
+        <td>₹250</td>
+      </tr>
+      <tr>
+        <td>SEO & Marketing</td>
+        <td>ABC Corp.</td>
+        <td><span class="status in-progress">In Progress</span></td>
+        <td>₹400</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}

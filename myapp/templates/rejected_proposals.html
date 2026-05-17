@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rejected Proposals</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-b from-red-50 to-white min-h-screen">
+  <header class="bg-white shadow sticky top-0">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-red-600">Rejected Proposals</h1>
+      <a href="{% url 'accepted_proposals' %}" class="text-sm text-gray-600 hover:text-red-600">← View Accepted</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-8 space-y-4">
+    {% if proposals %}
+      {% for proposal in proposals %}
+        <div class="bg-white rounded-xl shadow p-5 flex justify-between items-center">
+          <div>
+            <h2 class="text-lg font-semibold text-gray-800">{{ proposal.job.title }}</h2>
+            <p class="text-sm text-gray-500">Freelancer: {{ proposal.freelancer.username }}</p>
+            <p class="text-sm text-gray-500">Amount: ${{ proposal.proposed_amount }}</p>
+          </div>
+          <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium">Rejected</span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-gray-500 text-center">No rejected proposals found.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

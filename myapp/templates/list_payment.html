@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment History{% endblock %}
+{% block page_title %}All Payments{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom: 15px;">All Payments</h2>
+
+<!-- ✅ Total Payment Summary -->
+<div style="
+  background-color: #2563eb; 
+  color: white; 
+  padding: 12px 20px; 
+  border-radius: 8px; 
+  font-size: 16px;
+  font-weight: 500;
+  display: inline-block;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+">
+  💰 Total Payment Amount: ₹{{ total_amount }}
+</div>
+
+<!-- ✅ Payments Table -->
+<table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse:collapse;">
+    <thead>
+        <tr style="background-color:#f4f4f4;">
+            <th>ID</th>
+            <th>Amount</th>
+            <th>Payment Method</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for payment in payments %}
+        <tr>
+            <td>{{ payment.id }}</td>
+            <td>₹{{ payment.amount }}</td>
+            <td>Online Payment</td>
+            <td>{{ payment.status }}</td>
+            <td>{{ payment.created_at|date:"Y-m-d H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align:center;">No payment records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

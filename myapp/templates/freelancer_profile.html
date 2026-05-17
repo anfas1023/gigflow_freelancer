@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelancer Profile - WorkHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Reset and global */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+body { background: #e8f0fe; color: #333; line-height: 1.5; }
+
+/* Navbar */
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff; padding: 15px 30px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  position: sticky; top: 0; z-index: 1000;
+  border-bottom: 1px solid #e5e5e5;
+}
+.navbar .logo { font-weight: 700; font-size: 22px; color: #1a73e8; }
+.navbar .nav-icons { display: flex; align-items: center; gap: 20px; font-size: 18px; color: #555; }
+.navbar .nav-icons img { width: 38px; height: 38px; border-radius: 50%; cursor: pointer; border: 2px solid #1a73e8; }
+
+/* Profile container grid */
+.profile-container {
+  max-width: 1200px; margin: 40px auto; padding: 0 20px;
+  display: grid; grid-template-columns: 1fr 2fr; gap: 30px;
+}
+
+/* Sidebar */
+.profile-sidebar {
+  background: #fff; border-radius: 15px; padding: 25px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.05); text-align: center;
+}
+.profile-sidebar img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid #1a73e8; margin-bottom: 15px; object-fit: cover; }
+.profile-sidebar h2 { font-size: 22px; color: #1a73e8; margin-bottom: 5px; }
+.profile-sidebar p { font-size: 14px; color: #555; margin-bottom: 15px; }
+.profile-sidebar .stats { display: flex; justify-content: space-around; margin-top: 20px; }
+.profile-sidebar .stats div { text-align: center; }
+.profile-sidebar .stats div h3 { color: #1a73e8; font-size: 18px; }
+.profile-sidebar .stats div p { font-size: 13px; color: #555; }
+.profile-sidebar button {
+  margin-top: 20px; padding: 10px 25px; border: none; border-radius: 25px;
+  background: #1a73e8; color: #fff; cursor: pointer; font-weight: 600; transition: 0.3s;
+}
+.profile-sidebar button:hover { background: #1558b0; }
+
+/* Main Content */
+.profile-main { display: flex; flex-direction: column; gap: 25px; }
+
+/* Sections */
+.section { background: #fff; border-radius: 15px; padding: 25px; box-shadow: 0 6px 25px rgba(0,0,0,0.05); }
+.section h3 { margin-bottom: 15px; color: #1a73e8; }
+
+/* About */
+.about p { font-size: 14px; color: #555; line-height: 1.6; }
+
+/* Skills */
+.skills { display: flex; flex-wrap: wrap; gap: 10px; }
+.skills span {
+  background: #f0f5ff; color: #1a73e8; padding: 8px 15px; border-radius: 25px;
+  font-size: 13px; font-weight: 500;
+}
+
+/* Portfolio */
+.portfolio { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 15px; }
+.portfolio img { width: 100%; border-radius: 12px; object-fit: cover; transition: transform 0.3s; cursor: pointer; }
+.portfolio img:hover { transform: scale(1.05); }
+
+/* Modal */
+.modal {
+  display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+  width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5);
+  transition: opacity 0.3s ease;
+}
+.modal.show { display: block; }
+.modal-content {
+  background: #fff; margin: 50px auto; padding: 30px 25px; border-radius: 15px;
+  max-width: 500px; position: relative; box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+  animation: slideIn 0.4s ease;
+}
+.modal-content .close {
+  position: absolute; top: 15px; right: 20px; font-size: 28px; font-weight: bold; color: #555; cursor: pointer;
+  transition: color 0.2s;
+}
+.modal-content .close:hover { color: #1a73e8; }
+.modal-content form { display: flex; flex-direction: column; gap: 15px; }
+.modal-content form label { font-weight: 500; color: #333; font-size: 14px; }
+.modal-content form input,
+.modal-content form textarea {
+  padding: 10px 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px; width: 100%;
+}
+.modal-content form textarea { resize: vertical; min-height: 80px; }
+.modal-content form button {
+  padding: 10px 20px; border: none; border-radius: 25px; background: #1a73e8; color: #fff; font-weight: 600; cursor: pointer; transition: 0.3s;
+}
+.modal-content form button:hover { background: #1558b0; }
+
+/* Modal animation */
+@keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* Responsive */
+@media(max-width:900px){ .profile-container { grid-template-columns: 1fr; } .profile-sidebar { margin-bottom: 20px; } }
+@media(max-width:600px){ .modal-content { margin: 20px; padding: 20px; } }
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <div class="logo">WorkHub</div>
+  <div class="nav-icons">
+    <a href="#">Logout</a>
+    <span title="Notifications">🔔</span>
+    <img src="{% if profile.photo %}{{ profile.photo.url }}{% else %}https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=80&q=80{% endif %}" alt="Profile">
+  </div>
+</div>
+
+<!-- Profile Container -->
+<div class="profile-container">
+
+  <!-- Sidebar / Profile Info -->
+  <div class="profile-sidebar">
+    <img src="{% if profile.photo %}{{ profile.photo.url }}{% else %}https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=120&q=80{% endif %}" alt="Freelancer Photo">
+    <h2>{{ profile.full_name|default:user.username }}</h2>
+    <p>{{ profile.title|default:"Your Title Here" }}</p>
+
+    <div class="stats">
+      <div><h3>45</h3><p>Projects</p></div>
+      <div><h3>32</h3><p>Clients</p></div>
+      <div><h3>$12k</h3><p>Earnings</p></div>
+    </div>
+
+    <button onclick="openModal()">Edit Profile</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="profile-main">
+
+    <!-- About Section -->
+    <div class="section about">
+      <h3>About Me</h3>
+      <p>{{ profile.about|default:"Write something about yourself." }}</p>
+    </div>
+
+    <!-- Skills Section -->
+    <div class="section skills-section">
+      <h3>Skills</h3>
+      <div class="skills">
+        {% for skill in skills %}
+          <span>{{ skill.name }}</span>
+        {% empty %}
+          <span>No skills added yet</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Portfolio Section -->
+    <div class="section portfolio-section">
+      <h3>Portfolio</h3>
+      <div class="portfolio">
+        <img src="https://via.placeholder.com/300x200?text=Project+1" alt="Project 1">
+        <img src="https://via.placeholder.com/300x200?text=Project+2" alt="Project 2">
+        <img src="https://via.placeholder.com/300x200?text=Project+3" alt="Project 3">
+        <img src="https://via.placeholder.com/300x200?text=Project+4" alt="Project 4">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div id="editProfileModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2>Edit Profile</h2>
+    <form method="POST" action="{% url 'freelancer_profileaction' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <label>Full Name</label>
+      <input type="text" name="full_name" value="{{ profile.full_name }}">
+
+      <label>Title</label>
+      <input type="text" name="title" value="{{ profile.title }}">
+
+      <label>About</label>
+      <textarea name="about">{{ profile.about }}</textarea>
+
+      <label>Skills (comma separated)</label>
+      <input type="text" name="skills" value="{% for skill in skills %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}">
+
+      <label>Profile Photo</label>
+      <input type="file" name="photo">
+
+      <button type="submit">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function openModal() { document.getElementById('editProfileModal').classList.add('show'); }
+function closeModal() { document.getElementById('editProfileModal').classList.remove('show'); }
+window.onclick = function(event) {
+  const modal = document.getElementById('editProfileModal');
+  if (event.target === modal) closeModal();
+}
+</script>
+
+</body>
+</html>

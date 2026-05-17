@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin Dashboard{% endblock %}</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body { display: flex; min-height: 100vh; background: #f4f7fa; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #2563eb;
+      color: #fff;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100%;
+      padding: 20px 0;
+      overflow-y: auto;
+    }
+    .sidebar .logo {
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .sidebar ul { list-style: none; padding: 0; }
+    .sidebar ul li {
+      padding: 15px 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar ul li:hover { background: #1e40af; }
+    .sidebar ul li i { margin-right: 10px; }
+    .sidebar ul li span { flex: 1; text-align: left; }
+
+    /* Dropdown */
+    .dropdown {
+      display: none;
+      flex-direction: column;
+      background: #1d4ed8;
+    }
+    .dropdown li {
+      padding: 10px 50px;
+      font-size: 14px;
+      color: #dbeafe;
+    }
+    .dropdown li:hover { background: #1e3a8a; }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 250px;
+      padding: 30px;
+      flex: 1;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: #fff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    .topbar h2 { font-weight: 600; color: #333; }
+    .topbar .user { display: flex; align-items: center; }
+    .topbar .user img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+    .topbar .user span { font-weight: 500; color: #333; }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    table th, table td {
+      padding: 15px 20px;
+      text-align: left;
+    }
+    table th { background: #2563eb; color: #fff; }
+    table tr:nth-child(even) { background: #f9f9f9; }
+    table tr:hover { background: #e2e8f0; }
+
+    /* Responsive */
+    @media(max-width: 768px){
+      .sidebar { width: 60px; }
+      .sidebar .logo, .sidebar ul li span { display: none; }
+      .main-content { margin-left: 60px; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">Admin</div>
+    <ul>
+
+      <!-- ✅ Dashboard Dropdown -->
+      <li class="dropdown-toggle">
+        <i class="fas fa-tachometer-alt"></i> <span>Dashboard</span>
+        <i class="fas fa-chevron-down"></i>
+      </li>
+      <ul class="dropdown">
+        <a href="{% url 'admin_dashboard' %}"><li><i class="fas fa-home"></i> Overview</li></a>
+
+      </ul>
+
+      <!-- Jobs Dropdown -->
+      <li class="dropdown-toggle">
+        <i class="fas fa-briefcase"></i> <span>Jobs</span>
+        <i class="fas fa-chevron-down"></i>
+      </li>
+      <ul class="dropdown">
+        <a href="{% url 'list_job' %}"><li><i class="fas fa-list"></i> List Jobs</li></a>
+      </ul>
+
+      <!-- Users Dropdown -->
+      <li class="dropdown-toggle">
+        <i class="fas fa-users"></i> <span>Users</span> 
+        <i class="fas fa-chevron-down"></i>
+      </li>
+      <ul class="dropdown">  
+        <a href="{% url 'user_list' %}"><li><i class="fas fa-list"></i> List User</li></a>
+      </ul>
+
+      <!-- Categories Dropdown -->
+      <li class="dropdown-toggle">
+        <i class="fas fa-list"></i> <span>Categories</span> 
+        <i class="fas fa-chevron-down"></i>
+      </li>
+      <ul class="dropdown">
+        <a href="{% url 'add_catagory' %}"><li><i class="fas fa-plus"></i> Add Category</li></a>
+        <a href="{% url 'list_categories' %}"><li><i class="fas fa-list"></i> List Categories</li></a>
+      </ul>
+
+      <!-- Payments Dropdown -->
+      <li class="dropdown-toggle">
+        <i class="fas fa-credit-card"></i> <span>Payments</span> 
+        <i class="fas fa-chevron-down"></i>
+      </li>
+      <ul class="dropdown">
+        <a href="{% url 'list_payment' %}"><li><i class="fas fa-list"></i> Payment History</li></a>
+      </ul>
+
+      <li><i class="fas fa-envelope"></i> <span>Messages</span></li>
+      <li><i class="fas fa-cogs"></i> <span>Settings</span></li>
+      <li><i class="fas fa-sign-out-alt"></i> <span>Logout</span></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Topbar -->
+    <div class="topbar">
+      <h2>{% block page_title %}Dashboard{% endblock %}</h2>
+      <div class="user">
+        <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=80&q=80" alt="Admin">
+        <span>Admin</span>
+      </div>
+    </div>
+
+    {% block content %}
+    {% endblock %}
+  </div>
+
+  <script>
+    // Handle dropdown toggles
+    const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+    dropdownToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        toggle.classList.toggle('active');
+        const nextDropdown = toggle.nextElementSibling;
+        if(nextDropdown && nextDropdown.classList.contains('dropdown')){
+          nextDropdown.style.display = nextDropdown.style.display === 'flex' ? 'none' : 'flex';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

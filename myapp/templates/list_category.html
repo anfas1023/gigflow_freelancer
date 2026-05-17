@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}List Category{% endblock %}
+{% block page_title %}List Category{% endblock %}
+
+{% block content %}
+  <div class="form-container">
+    <h3>List of Categories</h3>
+
+    <a href="{% url 'add_catagory' %}" class="btn-submit" style="margin-bottom: 20px; display: inline-block;">+ Add New Category</a>
+
+    {% if categories %}
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Category Name</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for category in categories %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ category.name }}</td>
+              <td>{{ category.description }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="no-data">No categories added yet.</p>
+    {% endif %}
+  </div>
+
+  <style>
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .form-container h3 {
+      margin-bottom: 20px;
+      color: #2563eb;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f5f9;
+    }
+
+    .btn-submit {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .btn-submit:hover {
+      background: #1e40af;
+    }
+
+    .no-data {
+      text-align: center;
+      color: #777;
+      padding: 20px;
+    }
+  </style>
+{% endblock %}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Job Details - WorkWay</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Poppins', sans-serif; margin:0; background:#f0f2f5; color:#333;}
+  .container{max-width:1200px;margin:20px auto;padding:20px;}
+  .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 6px 25px rgba(0,0,0,0.05);margin-bottom:20px;}
+  h2{color:#1a73e8;}
+  table{width:100%;border-collapse:collapse;margin-top:10px;}
+  table th, table td{border:1px solid #e5e5e5;padding:8px;text-align:left;}
+  table th{background:#e8f0fe;color:#1a73e8;}
+  .status-active{color:green;font-weight:600;}
+  .status-pending{color:orange;font-weight:600;}
+  .status-completed{color:gray;font-weight:600;}
+  .btn{padding:8px 12px;background:#1a73e8;color:#fff;border:none;border-radius:6px;cursor:pointer;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Job Details -->
+  <div class="card">
+    <h2>{{ job.title }} ({{ job.status|capfirst }})</h2>
+    <p><strong>Description:</strong> {{ job.description }}</p>
+    <p><strong>Budget:</strong> ${{ job.budget }}</p>
+    <p><strong>Type:</strong> {{ job.job_type }}</p>
+    <p><strong>Category:</strong> {{ job.category }}</p>
+    <p><strong>Experience Required:</strong> {{ job.experince }}</p>
+    <p><strong>Deadline:</strong> {{ job.deadline }}</p>
+    <p><strong>Created At:</strong> {{ job.created_at }}</p>
+    <p><strong>Client:</strong> {{ job.client.full_name }} ({{ job.client.email }})</p>
+  </div>
+
+  <!-- Proposals -->
+  <div class="card">
+    <h2>Proposals Received ({{ proposals.count }})</h2>
+    {% if proposals %}
+    <table>
+      <thead>
+        <tr>
+          <th>Freelancer</th>
+          <th>Proposed Amount</th>
+          <th>Status</th>
+          <th>Submitted At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for proposal in proposals %}
+        <tr>
+          <td>{{ proposal.freelancer.username }}</td>
+          <td>${{ proposal.proposed_amount }}</td>
+          <td>{{ proposal.status|capfirst }}</td>
+          <td>{{ proposal.created_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p>No proposals received yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- Contracts -->
+  <div class="card">
+    <h2>Contracts</h2>
+    {% if contracts %}
+    <table>
+      <thead>
+        <tr>
+          <th>Freelancer</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Payment Status</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for contract in contracts %}
+        <tr>
+          <td>{{ contract.freelancer.username }}</td>
+          <td>${{ contract.contract_amount }}</td>
+          <td>{{ contract.status|capfirst }}</td>
+          <td>{{ contract.payment_status|capfirst }}</td>
+          <td>{{ contract.start_date }}</td>
+          <td>{{ contract.end_date|default:"Ongoing" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p>No contracts created yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+
+</body>
+</html>

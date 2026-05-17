@@ -1,0 +1,267 @@
+  {% load static %}
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Contracts - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .timeline-line {
+        transition: background-color 0.4s ease, height 0.3s ease;
+      }
+      .timeline-badge {
+        transition: background-color 0.3s ease, transform 0.2s ease;
+      }
+      .timeline-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+      }
+    </style>
+    <script>
+      function toggleContract(contractId) {
+        document.getElementById("contract-" + contractId).classList.toggle("hidden");
+      }
+
+      function updateTimelineStatus(contractId, timelineId) {
+        const selectEl = document.getElementById(`status-${contractId}-${timelineId}`);
+        const newStatus = selectEl.value;
+        const badge = document.getElementById(`badge-${contractId}-${timelineId}`);
+        const line = document.getElementById(`line-${contractId}-${timelineId}`);
+
+        // Badge styling
+        badge.textContent = newStatus;
+        badge.className =
+          "text-xs px-3 py-1 rounded-full font-semibold timeline-badge " +
+          (newStatus === "Not Started" ? "bg-gray-200 text-gray-700" :
+          newStatus === "In Progress" ? "bg-yellow-200 text-yellow-700" :
+          "bg-green-200 text-green-800");
+
+        // Timeline line styling
+        line.className =
+          "absolute left-4 w-1 h-full rounded-full timeline-line " +
+          (newStatus === "Not Started" ? "bg-gray-300" :
+          newStatus === "In Progress" ? "bg-yellow-400" :
+          "bg-green-500");
+
+        // Backend update
+        fetch(`/update_timeline_status/${timelineId}/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-CSRFToken": getCookie("csrftoken") },
+          body: JSON.stringify({ status: newStatus }),
+        })
+        .then(res => res.json())
+        .then(data => { if(!data.success) alert("Failed to update status"); })
+        .catch(err => console.error(err));
+      }
+
+      function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+          document.cookie.split(";").forEach(cookie => {
+            if (cookie.trim().startsWith(name + "=")) {
+              cookieValue = decodeURIComponent(cookie.trim().substring(name.length + 1));
+            }
+          });
+        }
+        return cookieValue;
+      }
+
+
+
+      function updateContractStatus(contractId) {
+  const selectEl = document.getElementById(`contract-status-${contractId}`);
+  const newStatus = selectEl.value;
+
+  // Get timeline statuses from data attribute
+  const timelineStatuses = selectEl.dataset.timelines.split(",");
+
+  if(newStatus === "Completed") {
+    // Check if all timelines are completed
+    const incomplete = timelineStatuses.filter(status => status !== "Completed");
+    if(incomplete.length > 0){
+      alert("Cannot mark contract as Completed. Complete all timelines first!");
+      selectEl.value = selectEl.dataset.currentStatus || "Not Started";
+      return;
+    }
+  }
+
+  // Update via backend
+  fetch(`/workstatusUpdate/${contractId}/`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRFToken": getCookie("csrftoken")
+    },
+    body: JSON.stringify({ status: newStatus })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success){
+      alert("Contract status updated to: " + data.new_status);
+      selectEl.dataset.currentStatus = data.new_status;
+    } else {
+      alert(data.message || "Failed to update contract status");
+      selectEl.value = selectEl.dataset.currentStatus || "Not Started";
+    }
+  })
+  .catch(err => console.error(err));
+}
+
+    </script>
+  </head>
+  <body class="bg-gradient-to-b from-gray-100 to-gray-50 font-sans">
+
+    <!-- Header -->
+    <header class="bg-white shadow sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-indigo-600">Gigflow</h1>
+        <span class="text-gray-600 font-medium">Freelancer Dashboard</span>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-6 py-6 space-y-6">
+      {% for contract in contracts %}
+      <!-- Contract Summary -->
+      <div
+        class="bg-white p-5 rounded-xl shadow timeline-card cursor-pointer hover:bg-indigo-50 transition"
+        onclick="toggleContract('{{ contract.id }}')"
+      >
+        <div class="flex justify-between items-center">
+          <span class="font-semibold text-gray-800 text-lg">{{ contract.job.title }}</span>
+          <div class="text-sm text-gray-600">
+            <span>Start: {{ contract.start_date|date:"M d, Y" }}</span> •
+            <span>End: {{ contract.end_date|date:"M d, Y"|default:"Ongoing" }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expanded Contract -->
+      <div id="contract-{{ contract.id }}" class="hidden bg-white p-6 rounded-xl shadow border-l-4 border-indigo-600">
+        <!-- Contract Info -->
+        <div class="flex justify-between items-start mb-6">
+          <div>
+            <h3 class="text-2xl font-bold text-indigo-700">{{ contract.job.title }}</h3>
+            <p class="text-gray-600">Client: {{ contract.client.username }}</p>
+            <p class="text-gray-600">Freelancer: {{ contract.freelancer.username }}</p>
+            <p class="mt-1 text-gray-600">Amount: <span class="font-semibold">${{ contract.contract_amount }}</span></p>
+          </div>
+          <div class="text-right space-y-1">
+            <p>Status: <span class="font-semibold">{{ contract.status|capfirst }}</span></p>
+            <p>Payment: <span class="font-semibold">{{ contract.payment_status|capfirst }}</span></p>
+            <p>Start: <span class="font-semibold">{{ contract.start_date|date:"M d, Y" }}</span></p>
+            <p>End: <span class="font-semibold">{{ contract.end_date|date:"M d, Y"|default:"Ongoing" }}</span></p>
+          </div>
+        </div>
+
+      <!-- Timeline -->
+  <div class="mt-6">
+    <h4 class="font-semibold text-gray-700 mb-3">📅 Project Timeline</h4>
+    <div class="relative">
+      <ul class="space-y-6 ml-8">
+        {% for timeline in contract.timelines.all %}
+        <li class="relative flex items-start gap-4">
+          <!-- Single Line Indicator -->
+          <div
+            id="line-{{ contract.id }}-{{ timeline.id }}"
+            class="absolute left-0 w-1 h-full rounded-full timeline-line {% if timeline.status == 'Completed' %}bg-green-500{% elif timeline.status == 'In Progress' %}bg-yellow-400{% else %}bg-gray-300{% endif %}"
+          ></div>
+
+          <!-- Dot -->
+          <div class="w-4 h-4 rounded-full {% if timeline.status == 'Completed' %}bg-green-500{% else %}bg-indigo-500{% endif %} mt-1 z-10"></div>
+
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <p class="font-medium text-gray-800">{{ timeline.title }}</p>
+              <span
+                id="badge-{{ contract.id }}-{{ timeline.id }}"
+                class="text-xs px-3 py-1 rounded-full font-semibold timeline-badge {% if timeline.status == 'Completed' %}bg-green-200 text-green-800{% elif timeline.status == 'In Progress' %}bg-yellow-200 text-yellow-700{% else %}bg-gray-200 text-gray-700{% endif %}"
+              >
+                {{ timeline.status|default:"Not Started" }}
+              </span>
+            </div>
+
+            <!-- Timeline description -->
+            {% if timeline.description %}
+            <p class="text-sm text-gray-500 mt-1">{{ timeline.description }}</p>
+            {% endif %}
+
+            <p class="text-sm text-gray-500 mt-1">{{ timeline.start_date|date:"M d, Y" }} - {{ timeline.end_date|date:"M d, Y"|default:"Not set" }}</p>
+
+            <div class="flex items-center gap-3 mt-2">
+              <select
+                id="status-{{ contract.id }}-{{ timeline.id }}"
+                class="border rounded-lg text-sm px-2 py-1"
+              >
+                <option {% if timeline.status == "Not Started" %}selected{% endif %}>Not Started</option>
+                <option {% if timeline.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                <option {% if timeline.status == "Completed" %}selected{% endif %}>Completed</option>
+              </select>
+              <button
+                class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm px-3 py-1 rounded-lg transition"
+                onclick="updateTimelineStatus('{{ contract.id }}', '{{ timeline.id }}')"
+              >
+                Update
+              </button>
+            </div>
+          </div>
+        </li>
+        {% empty %}
+        <p class="text-gray-500 text-sm ml-6">No timelines available.</p>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+<div class="flex justify-end items-center gap-3 mb-4">
+  <select
+    id="contract-status-{{ contract.id }}"
+    class="border rounded-lg text-sm px-2 py-1"
+    data-timelines="{% for t in contract.timelines.all %}{{ t.status }}{% if not forloop.last %},{% endif %}{% endfor %}"
+  >
+    <option {% if contract.status == "Not Started" %}selected{% endif %}>Not Started</option>
+    <option {% if contract.status == "In Progress" %}selected{% endif %}>In Progress</option>
+    <option {% if contract.status == "Completed" %}selected{% endif %}>Completed</option>
+  </select>
+  <button
+    class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm px-3 py-1 rounded-lg transition"
+    onclick="updateContractStatus('{{ contract.id }}')"
+  >
+    Update Contract Status
+  </button>
+</div>
+
+
+
+        <!-- Messages & Attachments -->
+        <div class="mt-8 grid grid-cols-2 gap-6">
+          <div class="bg-indigo-50 p-4 rounded-xl shadow-sm">
+            <h5 class="font-semibold text-indigo-700 mb-2">💬 Messages</h5>
+            <div class="space-y-2 max-h-48 overflow-y-auto text-sm text-gray-700">
+              {% for msg in contract.messages.all %}
+              <p>{{ msg.content }}</p>
+              {% empty %}
+              <p class="text-gray-500">No messages yet.</p>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="bg-pink-50 p-4 rounded-xl shadow-sm">
+            <h5 class="font-semibold text-pink-700 mb-2">📎 Attachments</h5>
+            <div class="space-y-2 max-h-48 overflow-y-auto text-sm text-gray-700">
+              {% for msg in contract.messages.all %}
+                {% if msg.attachment %}
+                <a href="{{ msg.attachment.url }}" target="_blank" class="text-indigo-600 hover:underline">
+                  {{ msg.attachment.name|slice:"10:" }}
+                </a>
+                {% endif %}
+              {% empty %}
+              <p class="text-gray-500">No attachments yet.</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </body>
+  </html>

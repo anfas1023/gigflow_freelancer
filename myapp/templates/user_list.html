@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}User List{% endblock %}
+{% block page_title %}All Users{% endblock %}
+
+{% block content %}
+<h2>All Registered Users</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse:collapse;">
+    <thead>
+        <tr style="background-color:#f4f4f4;">
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+            <th>User Type</th>
+            <th>Block</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.phone_number }}</td>
+            <td>{{ user.user_type }}</td>
+            <td>{{ user.is_staff }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align:center;">No users found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
